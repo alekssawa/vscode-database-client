@@ -1,0 +1,1060 @@
+{
+	"name": "vscode-database-client-custom",
+	"displayName": "Database Client (Custom)",
+	"description": "SQL and NoSQL database client for VS Code with an editable PostgreSQL grid (fork of vscode-database-client)",
+	"version": "1.0.0",
+	"publisher": "jokerd4",
+	"license": "MIT",
+	"icon": "resources/logo.png",
+	"engines": {
+		"vscode": "^1.51.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"SQL",
+		"PostgreSQL",
+		"Database",
+		"Redis",
+		"MySQL",
+		"Client"
+	],
+	"activationEvents": [
+		"onCommand:dbcustom.connection.add",
+		"onCommand:dbcustom.refresh",
+		"onView:jokerd4.dbcustom.sql"
+	],
+	"main": "./out/extension",
+	"contributes": {
+		"languages": [
+			{
+				"id": "es",
+				"aliases": [
+					"ElasticSearch",
+					"es",
+					"elasticsearch"
+				],
+				"extensions": [
+					"es"
+				],
+				"configuration": "./syntaxes/es.configuration.json"
+			},
+			{
+				"id": "sql",
+				"extensions": [
+					".sql",
+					".dsql"
+				],
+				"aliases": [
+					"SQL"
+				],
+				"configuration": "./syntaxes/language-configuration.json"
+			}
+		],
+		"snippets": [
+			{
+				"language": "sql",
+				"path": "./syntaxes/snippets.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "sql",
+				"scopeName": "source.sql",
+				"path": "./syntaxes/mysql.tmLanguage.json"
+			},
+			{
+				"language": "es",
+				"scopeName": "source.es",
+				"path": "./syntaxes/es.tmLanguage.json"
+			}
+		],
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "jokerd4-dbcustom-sql",
+					"title": "Database (Custom)",
+					"icon": "resources/icon/database-container.svg"
+				}
+			]
+		},
+		"views": {
+			"jokerd4-dbcustom-sql": [
+				{
+					"id": "jokerd4.dbcustom.sql",
+					"name": "Database"
+				}
+			]
+		},
+		"commands": [
+			{
+				"command": "dbcustom.struct.diff",
+				"title": "%command.struct.diff%",
+				"category": "Database",
+				"icon": "$(sync)"
+			},
+			{
+				"command": "dbcustom.history.open",
+				"title": "%command.history.open%",
+				"category": "Database",
+				"icon": "$(history)"
+			},
+			{
+				"command": "dbcustom.setting.open",
+				"title": "%command.setting.open%",
+				"category": "Database",
+				"icon": "resources/icon/settings.svg"
+			},
+			{
+				"command": "dbcustom.refresh",
+				"title": "%command.refresh%",
+				"category": "Database",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "dbcustom.host.copy",
+				"title": "%command.host.copy%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.name.copy",
+				"title": "%command.name.copy%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.query.add",
+				"title": "%command.query.add%",
+				"icon": "$(add)",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.query.rename",
+				"title": "%command.query.rename%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.query.run",
+				"title": "%command.query.run%",
+				"icon": "$(run)",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.connection.add",
+				"title": "%command.connection.add%",
+				"icon": "$(add)",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.connection.edit",
+				"title": "%command.connection.edit%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.connection.config",
+				"title": "%command.connection.config%",
+				"icon": "$(gear)",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.connection.disable",
+				"title": "%command.connection.disable%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.server.info",
+				"title": "%command.server.info%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.connection.delete",
+				"title": "%command.connection.delete%",
+				"category": "Database",
+				"icon": "$(trash)"
+			},
+			{
+				"command": "dbcustom.database.add",
+				"title": "%command.database.add%",
+				"icon": "$(add)",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.db.drop",
+				"title": "%command.db.drop%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.runQuery",
+				"title": "%command.runQuery%",
+				"category": "Database",
+				"icon": "$(run)"
+			},
+			{
+				"command": "dbcustom.runAllQuery",
+				"title": "%command.runAllQuery%",
+				"category": "Database",
+				"icon": "$(run)"
+			},
+			{
+				"command": "dbcustom.query.switch",
+				"title": "%command.query.switch%",
+				"category": "Database",
+				"icon": "$(symbol-file)"
+			},
+			{
+				"command": "dbcustom.data.import",
+				"title": "%command.data.import%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.data.export",
+				"title": "%command.data.export%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.struct.export",
+				"title": "%command.struct.export%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.document.generate",
+				"title": "%command.document.generate%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.db.active",
+				"title": "%command.db.active%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.table.truncate",
+				"title": "%command.table.truncate%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.db.truncate",
+				"title": "%command.db.truncate%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.table.drop",
+				"title": "%command.table.drop%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.mock.run",
+				"title": "%command.mock.run%",
+				"category": "Database",
+				"icon": "$(run)"
+			},
+			{
+				"command": "dbcustom.mock.table",
+				"title": "%command.mock.table%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.table.design",
+				"title": "%comman.table.design%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.column.add",
+				"title": "%command.column.add%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.column.up",
+				"title": "%command.column.up%",
+				"category": "Database",
+				"icon": "$(arrow-up)"
+			},
+			{
+				"command": "dbcustom.column.down",
+				"title": "%command.column.down%",
+				"category": "Database",
+				"icon": "$(arrow-down)"
+			},
+			{
+				"command": "dbcustom.table.source",
+				"title": "%command.table.source%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.view.source",
+				"title": "%command.view.source%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.table.show",
+				"title": "%command.table.show%",
+				"category": "Database",
+				"icon": "$(list-flat)"
+			},
+			{
+				"command": "dbcustom.column.update",
+				"title": "%command.column.update%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.column.drop",
+				"title": "%command.column.drop%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.template.sql",
+				"title": "%command.template.sql%",
+				"category": "Database",
+				"icon": "$(symbol-file)"
+			},
+			{
+				"command": "dbcustom.template.table",
+				"title": "%command.template.table%",
+				"category": "Database",
+				"icon": "$(add)"
+			},
+			{
+				"command": "dbcustom.template.view",
+				"title": "%command.template.view%",
+				"category": "Database",
+				"icon": "$(add)"
+			},
+			{
+				"command": "dbcustom.template.procedure",
+				"title": "%command.template.procedure%",
+				"category": "Database",
+				"icon": "$(add)"
+			},
+			{
+				"command": "dbcustom.template.trigger",
+				"title": "%command.template.trigger%",
+				"category": "Database",
+				"icon": "$(add)"
+			},
+			{
+				"command": "dbcustom.template.function",
+				"title": "%command.template.function%",
+				"category": "Database",
+				"icon": "$(add)"
+			},
+			{
+				"command": "dbcustom.template.user",
+				"title": "%command.template.user%",
+				"category": "Database",
+				"icon": "$(add)"
+			},
+			{
+				"command": "dbcustom.delete.user",
+				"title": "%command.delete.user%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.user.grant",
+				"title": "%command.user.grant%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.change.user",
+				"title": "%command.change.user%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.delete.view",
+				"title": "%command.delete.view%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.delete.procedure",
+				"title": "%command.delete.procedure%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.delete.function",
+				"title": "%command.delete.function%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.delete.trigger",
+				"title": "%command.delete.trigger%",
+				"category": "Database"
+			},
+			{
+				"command": "dbcustom.connection.terminal",
+				"title": "%command.connection.terminal%",
+				"icon": "$(terminal)"
+			},
+			{
+				"command": "dbcustom.redis.connection.status",
+				"title": "%command.redis.connection.status%"
+			},
+			{
+				"command": "dbcustom.redis.key.del",
+				"title": "%command.redis.key.del%",
+				"icon": "$(trash)"
+			},
+			{
+				"command": "dbcustom.redis.key.detail",
+				"title": "%command.redis.key.detail%"
+			},
+			{
+				"command": "dbcustom.ssh.path.copy",
+				"title": "Copy Path"
+			},
+			{
+				"command": "dbcustom.ssh.file.new",
+				"title": "New File"
+			},
+			{
+				"command": "dbcustom.ssh.folder.new",
+				"title": "New Folder"
+			},
+			{
+				"command": "dbcustom.ssh.host.copy",
+				"title": "Copy Host"
+			},
+			{
+				"command": "dbcustom.ssh.forward.port",
+				"title": "Forward Port"
+			},
+			{
+				"command": "dbcustom.ssh.socks.port",
+				"title": "Start Socks5 Proxy"
+			},
+			{
+				"command": "dbcustom.ssh.folder.open",
+				"title": "Open In Terminal"
+			},
+			{
+				"command": "dbcustom.ssh.file.delete",
+				"title": "Delete"
+			},
+			{
+				"command": "dbcustom.ssh.file.download",
+				"title": "Download File",
+				"icon": "$(cloud-download)"
+			},
+			{
+				"command": "dbcustom.ssh.file.upload",
+				"title": "Upload File",
+				"icon": "$(cloud-upload)"
+			},
+			{
+				"command": "dbcustom.settings.page",
+				"title": "Settings",
+				"category": "Database",
+				"icon": "$(settings-gear)"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "dbcustom.runQuery",
+				"key": "f9",
+				"when": "editorLangId == sql"
+			},
+			{
+				"command": "dbcustom.runQuery",
+				"key": "ctrl+enter",
+				"when": "editorLangId == sql"
+			},
+			{
+				"command": "dbcustom.runAllQuery",
+				"key": "ctrl+f9",
+				"when": "editorLangId == sql"
+			},
+			{
+				"command": "dbcustom.runAllQuery",
+				"key": "ctrl+shift+enter",
+				"when": "editorLangId == sql"
+			},
+			{
+				"command": "dbcustom.mock.run",
+				"when": "resourceFilename =~ /mock\\.json$/ ",
+				"key": "f9"
+			}
+		],
+		"menus": {
+			"editor/context": [
+				{
+					"command": "dbcustom.runQuery",
+					"when": "editorLangId == sql",
+					"group": "navigation@-2"
+				},
+				{
+					"command": "dbcustom.runAllQuery",
+					"when": "editorLangId == sql",
+					"group": "navigation@1"
+				},
+				{
+					"command": "dbcustom.db.active",
+					"when": "editorLangId == sql",
+					"group": "navigation@2"
+				}
+			],
+			"editor/title": [
+				{
+					"command": "dbcustom.mock.run",
+					"when": "resourceFilename =~ /mock.json$/ ",
+					"group": "navigation"
+				},
+				{
+					"command": "dbcustom.runQuery",
+					"when": "editorLangId == sql || resourceFilename =~ /.sql$/ ",
+					"group": "navigation"
+				}
+			],
+			"view/title": [
+				{
+					"command": "dbcustom.connection.add",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./",
+					"group": "navigation@3"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./",
+					"group": "navigation@2"
+				},
+				{
+					"command": "dbcustom.history.open",
+					"when": "view == jokerd4.dbcustom.sql",
+					"group": "navigation@0"
+				},
+				{
+					"command": "dbcustom.struct.diff",
+					"when": "view == jokerd4.dbcustom.sql",
+					"group": "navigation@-2"
+				},
+				{
+					"command": "dbcustom.connection.config",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./",
+					"group": "navigation@-3"
+				},
+				{
+					"command": "dbcustom.settings.page",
+					"when": "view == jokerd4.dbcustom.sql",
+					"group": "navigation@9"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(catalog|esConnection|sshConnection|folder|redisConnection|connection|tableGroup|viewGroup|systemViewGroup|triggerGroup|procedureGroup|functionGroup|table)$/",
+					"group": "inline@-2"
+				},
+				{
+					"command": "dbcustom.connection.edit",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(connection|esConnection|redisConnection|ftpConnection|sshConnection)$/",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.connection.disable",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(connection|esConnection|redisConnection|ftpConnection)$/",
+					"group": "1_mysql@4"
+				},
+				{
+					"command": "dbcustom.host.copy",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(connection|esConnection|redisConnection)$/",
+					"group": "1_mysql@6"
+				},
+				{
+					"command": "dbcustom.database.add",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == connection",
+					"group": "2_mysql@0"
+				},
+				{
+					"command": "dbcustom.query.add",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == queryGroup",
+					"group": "2_mysql@0"
+				},
+				{
+					"command": "dbcustom.query.rename",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == query",
+					"group": "2_mysql@0"
+				},
+				{
+					"command": "dbcustom.query.run",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == query",
+					"group": "2_mysql@0"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(esConnection|ftpConnection|ftpFolder)$/",
+					"group": "2_mysql@1"
+				},
+				{
+					"command": "dbcustom.server.info",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == connection",
+					"group": "4_mysql@1"
+				},
+				{
+					"command": "dbcustom.data.import",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == connection",
+					"group": "8_mysql@1"
+				},
+				{
+					"command": "dbcustom.connection.delete",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(connection|esConnection|redisConnection|ftpConnection|sshConnection)$/",
+					"group": "10mysql@2"
+				},
+				{
+					"command": "dbcustom.database.add",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == connection",
+					"group": "inline@0"
+				},
+				{
+					"command": "dbcustom.connection.terminal",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(connection|catalog)$/",
+					"group": "inline@2"
+				},
+				{
+					"command": "dbcustom.query.switch",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(connection|catalog|database|esConnection|esIndex)$/",
+					"group": "inline@5"
+				},
+				{
+					"command": "dbcustom.query.add",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == queryGroup",
+					"group": "inline@0"
+				},
+				{
+					"command": "dbcustom.query.run",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == query",
+					"group": "inline@0"
+				},
+				{
+					"command": "dbcustom.template.user",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == userGroup",
+					"group": "1_mysql@1"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == userGroup",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.template.user",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == userGroup",
+					"group": "inline"
+				},
+				{
+					"command": "dbcustom.change.user",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == user",
+					"group": "1_mysql@-1"
+				},
+				{
+					"command": "dbcustom.user.grant",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == user",
+					"group": "1_mysql@0"
+				},
+				{
+					"command": "dbcustom.delete.user",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == user",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.name.copy",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(catalog|user|database|esColumn|column|table|view|esIndex|procedure|function|trigger|mongoTable|redisKey)$/",
+					"group": "-1_mysql@-5"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == database",
+					"group": "3_mysql@0"
+				},
+				{
+					"command": "dbcustom.db.truncate",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == database",
+					"group": "4_mysql@4"
+				},
+				{
+					"command": "dbcustom.db.drop",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /(database|catalog)/",
+					"group": "4_mysql@5"
+				},
+				{
+					"command": "dbcustom.data.export",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == database",
+					"group": "mysql@5"
+				},
+				{
+					"command": "dbcustom.struct.export",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == database",
+					"group": "mysql@6"
+				},
+				{
+					"command": "dbcustom.document.generate",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == database",
+					"group": "mysql@7"
+				},
+				{
+					"command": "dbcustom.data.import",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == database",
+					"group": "mysql@8"
+				},
+				{
+					"command": "dbcustom.table.show",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(table|view)$/",
+					"group": "inline@3"
+				},
+				{
+					"command": "dbcustom.table.drop",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == table && false",
+					"group": "inline@1"
+				},
+				{
+					"command": "dbcustom.table.design",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == table",
+					"group": "1_inline@0"
+				},
+				{
+					"command": "dbcustom.template.sql",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == table",
+					"group": "inline@5"
+				},
+				{
+					"command": "dbcustom.table.source",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(table)$/",
+					"group": "1_inline@2"
+				},
+				{
+					"command": "dbcustom.view.source",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(view)$/",
+					"group": "1_inline@2"
+				},
+				{
+					"command": "dbcustom.column.add",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == table",
+					"group": "1_inline@6"
+				},
+				{
+					"command": "dbcustom.mock.table",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == table",
+					"group": "1_inline1@1"
+				},
+				{
+					"command": "dbcustom.data.export",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(table|view)$/",
+					"group": "1_inline1@2"
+				},
+				{
+					"command": "dbcustom.struct.export",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem =~ /^(table|view)$/",
+					"group": "1_inline1@3"
+				},
+				{
+					"command": "dbcustom.table.truncate",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == table",
+					"group": "2_mysql@1"
+				},
+				{
+					"command": "dbcustom.table.drop",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == table",
+					"group": "2_mysql@2"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == tableGroup",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.template.table",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == tableGroup",
+					"group": "inline"
+				},
+				{
+					"command": "dbcustom.column.up",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == column",
+					"group": "inline@0"
+				},
+				{
+					"command": "dbcustom.column.down",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == column",
+					"group": "inline@2"
+				},
+				{
+					"command": "dbcustom.column.drop",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == column",
+					"group": "3_mysql@1"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == viewGroup",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.template.view",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == viewGroup",
+					"group": "inline"
+				},
+				{
+					"command": "dbcustom.delete.view",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == view",
+					"group": "1_mysql@1"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == procedureGroup",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.template.procedure",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == procedureGroup",
+					"group": "inline"
+				},
+				{
+					"command": "dbcustom.delete.procedure",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == procedure",
+					"group": "2_mysql@1"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == functionGroup",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.template.function",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == functionGroup",
+					"group": "inline"
+				},
+				{
+					"command": "dbcustom.delete.function",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == function",
+					"group": "1_mysql@1"
+				},
+				{
+					"command": "dbcustom.refresh",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == triggerGroup",
+					"group": "1_mysql@2"
+				},
+				{
+					"command": "dbcustom.template.trigger",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == triggerGroup",
+					"group": "inline"
+				},
+				{
+					"command": "dbcustom.delete.trigger",
+					"when": "view =~ /^jokerd4\\.dbcustom\\./ && viewItem == trigger",
+					"group": "1_mysql@1"
+				},
+				{
+					"command": "dbcustom.connection.terminal",
+					"when": "view == jokerd4.dbcustom.sql && viewItem == redisConnection",
+					"group": "inline@1"
+				},
+				{
+					"command": "dbcustom.redis.connection.status",
+					"when": "view == jokerd4.dbcustom.sql && viewItem == redisConnection",
+					"group": "connection"
+				},
+				{
+					"command": "dbcustom.redis.key.del",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /^(redisKey|redisFolder)$/",
+					"group": "inline"
+				},
+				{
+					"command": "dbcustom.connection.delete",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(sshConnection|ftpConnection)/",
+					"group": "inline@0"
+				},
+				{
+					"command": "dbcustom.connection.terminal",
+					"when": "view == jokerd4.dbcustom.sql && viewItem == sshConnection",
+					"group": "inline@1"
+				},
+				{
+					"command": "dbcustom.ssh.host.copy",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(sshConnection|ftpConnection)/",
+					"group": "0_connection@-2"
+				},
+				{
+					"command": "dbcustom.ssh.forward.port",
+					"when": "view == jokerd4.dbcustom.sql && viewItem == sshConnection",
+					"group": "1_nosql@0"
+				},
+				{
+					"command": "dbcustom.ssh.socks.port",
+					"when": "view == jokerd4.dbcustom.sql && viewItem == sshConnection",
+					"group": "1_nosql@1"
+				},
+				{
+					"command": "dbcustom.ssh.file.new",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(sshConnection|ftpConnection)/",
+					"group": "2_connection@2"
+				},
+				{
+					"command": "dbcustom.ssh.folder.new",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(sshConnection|ftpConnection)/",
+					"group": "2_connection@4"
+				},
+				{
+					"command": "dbcustom.ssh.path.copy",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(folder|file|link)/",
+					"group": "ssh@1"
+				},
+				{
+					"command": "dbcustom.ssh.folder.open",
+					"when": "view == jokerd4.dbcustom.sql && viewItem == folder",
+					"group": "ssh@2"
+				},
+				{
+					"command": "dbcustom.ssh.file.new",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(folder|ftpFolder)/",
+					"group": "folder@0"
+				},
+				{
+					"command": "dbcustom.ssh.folder.new",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(folder|ftpFolder)/",
+					"group": "folder@1"
+				},
+				{
+					"command": "dbcustom.ssh.file.upload",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(folder|ftpFolder)/",
+					"group": "inline@-2"
+				},
+				{
+					"command": "dbcustom.ssh.file.delete",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /^(folder|ftpFolder|file|ftpFile|redisFolder)$/",
+					"group": "folder@4"
+				},
+				{
+					"command": "dbcustom.ssh.file.download",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(folder|file|ftpFile)/",
+					"group": "file@1"
+				},
+				{
+					"command": "dbcustom.ssh.file.download",
+					"when": "view == jokerd4.dbcustom.sql && viewItem =~ /(file|ftpFile)/",
+					"group": "inline@1"
+				}
+			]
+		},
+		"configuration": {
+			"type": "object",
+			"title": "%config.title%",
+			"properties": {
+				"database-client-custom.defaultSelectLimit": {
+					"type": "integer",
+					"default": 100,
+					"description": "%config.defaultSelectLimit%"
+				},
+				"database-client-custom.highlightSQLBlock": {
+					"type": "boolean",
+					"default": false,
+					"description": "Highlight SQL Code block."
+				},
+				"database-client-custom.preferConnectionName": {
+					"type": "boolean",
+					"default": true,
+					"description": "%config.preferConnectionName%"
+				},
+				"database-client-custom.disableSqlCodeLen": {
+					"type": "boolean",
+					"default": false,
+					"description": "Disable Sql Code lens."
+				},
+				"database-client-custom.showUser": {
+					"type": "boolean",
+					"default": false,
+					"description": "Show user on tree view."
+				},
+				"database-client-custom.showView": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show view on tree view."
+				},
+				"database-client-custom.showQuery": {
+					"type": "boolean",
+					"default": false,
+					"description": "Show query on tree view."
+				},
+				"database-client-custom.showProcedure": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show procedure on tree view."
+				},
+				"database-client-custom.showFunction": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show function on tree view."
+				},
+				"database-client-custom.showTrigger": {
+					"type": "boolean",
+					"default": false,
+					"description": "Show trigger on tree view."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"dev": "webpack --progress",
+		"build": "webpack --progress --mode=production",
+		"lib": "webpack --config webpack.config.lib.js --progress -p",
+		"vscode:prepublish": "npm run build",
+		"package": "vsce package --no-dependencies",
+		"publish": "vsce publish --no-dependencies"
+	},
+	"devDependencies": {
+		"@types/ioredis": "^4.22.0",
+		"@types/mongodb": "^3.6.3",
+		"@types/node": "^12.12.6",
+		"@types/pg": "^7.14.7",
+		"@types/react": "^18.3.32",
+		"@types/react-dom": "^18.3.7",
+		"@types/ssh2": "^0.5.43",
+		"@types/vscode": "1.51.0",
+		"@types/ws": "^8.18.0",
+		"@vscode/codicons": "^0.0.46-24",
+		"ag-grid-community": "^37.0.0",
+		"ag-grid-react": "^37.0.0",
+		"copy-webpack-plugin": "^6.3.0",
+		"css-loader": "^3.5.3",
+		"esbuild": "^0.28.2",
+		"html-webpack-plugin": "^4.3.0",
+		"postcss": "^8.2.1",
+		"postcss-loader": "^4.1.0",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"tailwindcss": "^2.0.2",
+		"ts-loader": "^7.0.5",
+		"typescript": "^3.8.3",
+		"url-loader": "^4.1.0",
+		"vue-loader": "^15.9.2",
+		"vue-style-loader": "^4.1.2",
+		"vue-template-compiler": "^2.6.11",
+		"webpack": "^4.43.0",
+		"webpack-cli": "^3.3.11"
+	},
+	"dependencies": {
+		"@exasol/exasol-driver-ts": "^0.3.0",
+		"axios": "^0.21.1",
+		"command-exists": "^1.2.9",
+		"comment-json": "^3.0.3",
+		"compare-versions": "^3.6.0",
+		"date-format": "^3.0.0",
+		"deepmerge": "^3.2.0",
+		"element-ui": "^2.13.2",
+		"g2": "^2.3.13",
+		"ioredis": "^4.23.0",
+		"json-format-highlight": "^1.0.4",
+		"lodash": "^4.17.20",
+		"lodash.defaults": "^4.1.0",
+		"mongodb": "^3.6.9",
+		"mysql2": "^2.2.5",
+		"officegen": "^0.6.5",
+		"pg": "8.10.0",
+		"portfinder": "^1.0.26",
+		"pretty-bytes": "^5.3.0",
+		"progress-stream": "^2.0.0",
+		"readable-stream": "1.1.x",
+		"routington": "^1.0.3",
+		"sqlstring": "^2.3.2",
+		"ssh2": "0.5.4",
+		"umy-table": "1.0.8",
+		"vue": "^2.6.11",
+		"vue-router": "^3.4.1",
+		"ws": "^8.18.1",
+		"xregexp": "2.0.0",
+		"xterm": "^4.12.0",
+		"xterm-addon-fit": "^0.5.0",
+		"xterm-addon-search": "^0.8.0",
+		"xterm-addon-web-links": "^0.4.0"
+	}
+}

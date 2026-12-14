@@ -1,0 +1,22 @@
+# sources and tooling (everything is bundled into out/)
+src/**
+webview/**
+scripts/**
+types/**
+public/**
+node_modules/**
+.vscode/**
+.vscode-test/**
+.github/**
+.idea/**
+**/.DS_Store
+out/test/**
+out/**/*.map
+*.vsix
+.gitignore
+tsconfig.json
+webpack.config.js
+webpack.config.lib.js
+tailwind.config.js
+postcss.config.js
+package-lock.json
